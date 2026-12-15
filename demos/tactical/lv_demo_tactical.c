@@ -25,6 +25,7 @@
 #define CHART_POINTS    48
 #define METRIC_CNT      4
 #define CHECK_CNT       4
+#define MODE_DEFAULT    2               /*CRUISE*/
 
 /**********************
  *      TYPEDEFS
@@ -57,6 +58,7 @@ typedef struct {
     lv_timer_t * slow_timer;
     metric_t metrics[METRIC_CNT];
     int32_t reserve_cs;
+    uint32_t mode;
     uint32_t phase;
     uint32_t scan_col;
 } demo_ctx_t;
@@ -116,19 +118,20 @@ void lv_demo_tactical(void)
     lv_obj_clean(scr);
     lv_obj_report_style_change(NULL);
     lv_obj_set_flex_flow(scr, LV_FLEX_FLOW_ROW_WRAP);
-    lv_obj_set_style_pad_all(scr, 6, 0);
-    lv_obj_set_style_pad_gap(scr, 6, 0);
+    lv_obj_set_style_pad_all(scr, 4, 0);
+    lv_obj_set_style_pad_gap(scr, 4, 0);
     lv_obj_add_event_cb(scr, screen_delete_event_cb, LV_EVENT_DELETE, NULL);
 
     ctx->reserve_cs = RESERVE_START_CS;
+    ctx->mode = MODE_DEFAULT;
 
     header_create(scr);
     reserve_create(scr);
     metrics_create(scr);
     scan_create(scr);
     trace_create(scr);
-    telemetry_create(scr);
     sequence_create(scr);
+    telemetry_create(scr);
 
     ctx->fast_timer = lv_timer_create(fast_timer_cb, 50, NULL);
     ctx->slow_timer = lv_timer_create(slow_timer_cb, 250, NULL);
@@ -183,7 +186,7 @@ static void header_create(lv_obj_t * parent)
     lv_buttonmatrix_set_button_ctrl_all(ctx->status_btnm, LV_BUTTONMATRIX_CTRL_CHECKABLE | LV_BUTTONMATRIX_CTRL_NO_REPEAT);
     lv_buttonmatrix_set_one_checked(ctx->status_btnm, true);
     lv_buttonmatrix_set_button_ctrl(ctx->status_btnm, 0, LV_BUTTONMATRIX_CTRL_CHECKED);
-    lv_obj_set_size(ctx->status_btnm, 300, 28);
+    lv_obj_set_size(ctx->status_btnm, 300, 24);
 
     lv_obj_t * abort_btn = lv_button_create(panel);
     lv_obj_set_style_border_color(abort_btn, COLOR_ALERT, 0);
@@ -203,7 +206,7 @@ static void reserve_create(lv_obj_t * parent)
     lv_obj_set_style_pad_gap(panel, 6, 0);
 
     lv_obj_t * stripes = lv_stripes_create(panel);
-    lv_obj_set_size(stripes, lv_pct(100), 8);
+    lv_obj_set_size(stripes, lv_pct(100), 6);
     lv_stripes_set_stripe_width(stripes, 8);
     lv_stripes_set_gap(stripes, 8);
     lv_obj_set_style_bg_color(stripes, COLOR_ALERT, LV_PART_INDICATOR);
@@ -250,9 +253,9 @@ static void reserve_create(lv_obj_t * parent)
     lv_obj_set_style_pad_column(body, 10, 0);
 
     ctx->countdown = lv_sevenseg_create(body);
-    lv_obj_set_height(ctx->countdown, 80);
-    lv_sevenseg_set_digit_width(ctx->countdown, 42);
-    lv_sevenseg_set_segment_width(ctx->countdown, 8);
+    lv_obj_set_height(ctx->countdown, 58);
+    lv_sevenseg_set_digit_width(ctx->countdown, 36);
+    lv_sevenseg_set_segment_width(ctx->countdown, 7);
     lv_obj_set_style_pad_column(ctx->countdown, 2, 0);
     lv_sevenseg_set_text(ctx->countdown, "05:00.00");
 
@@ -292,8 +295,8 @@ static void reserve_create(lv_obj_t * parent)
     lv_buttonmatrix_set_map(ctx->mode_btnm, mode_map);
     lv_buttonmatrix_set_button_ctrl_all(ctx->mode_btnm, LV_BUTTONMATRIX_CTRL_CHECKABLE | LV_BUTTONMATRIX_CTRL_NO_REPEAT);
     lv_buttonmatrix_set_one_checked(ctx->mode_btnm, true);
-    lv_buttonmatrix_set_button_ctrl(ctx->mode_btnm, 2, LV_BUTTONMATRIX_CTRL_CHECKED);
-    lv_obj_set_size(ctx->mode_btnm, lv_pct(100), 30);
+    lv_buttonmatrix_set_button_ctrl(ctx->mode_btnm, MODE_DEFAULT, LV_BUTTONMATRIX_CTRL_CHECKED);
+    lv_obj_set_size(ctx->mode_btnm, lv_pct(100), 26);
     lv_obj_add_event_cb(ctx->mode_btnm, mode_event_cb, LV_EVENT_VALUE_CHANGED, NULL);
 }
 
@@ -325,7 +328,7 @@ static void metrics_create(lv_obj_t * parent)
         lv_obj_set_width(panel, lv_pct(48));
 
         m->value_label = lv_label_create(panel);
-        lv_obj_set_style_text_font(m->value_label, &lv_font_montserrat_24, 0);
+        lv_obj_set_style_text_font(m->value_label, &lv_font_montserrat_16, 0);
 
         m->segbar = lv_segbar_create(panel);
         lv_obj_set_size(m->segbar, lv_pct(100), 8);
@@ -341,10 +344,10 @@ static void scan_create(lv_obj_t * parent)
     lv_obj_t * panel = panel_create(parent, "SECTOR SCAN // 13 x 7");
     lv_obj_set_width(panel, 1);
     lv_obj_set_flex_grow(panel, 1);
-    lv_obj_set_style_min_width(panel, 300, 0);
+    lv_obj_set_style_min_width(panel, 240, 0);
 
     ctx->hexgrid = lv_hexgrid_create(panel);
-    lv_obj_set_size(ctx->hexgrid, lv_pct(100), 150);
+    lv_obj_set_size(ctx->hexgrid, lv_pct(100), 90);
     lv_hexgrid_set_grid_size(ctx->hexgrid, HEX_COLS, HEX_ROWS);
     lv_obj_set_style_pad_column(ctx->hexgrid, 3, 0);
     lv_obj_set_style_pad_row(ctx->hexgrid, 3, 0);
@@ -361,10 +364,10 @@ static void trace_create(lv_obj_t * parent)
     lv_obj_t * panel = panel_create(parent, "PHASE TRACE // 3 CHANNELS");
     lv_obj_set_width(panel, 1);
     lv_obj_set_flex_grow(panel, 1);
-    lv_obj_set_style_min_width(panel, 300, 0);
+    lv_obj_set_style_min_width(panel, 240, 0);
 
     ctx->chart = lv_chart_create(panel);
-    lv_obj_set_size(ctx->chart, lv_pct(100), 150);
+    lv_obj_set_size(ctx->chart, lv_pct(100), 90);
     lv_chart_set_point_count(ctx->chart, CHART_POINTS);
     lv_chart_set_axis_range(ctx->chart, LV_CHART_AXIS_PRIMARY_Y, -100, 100);
     lv_chart_set_div_line_count(ctx->chart, 5, 8);
@@ -386,23 +389,21 @@ static void telemetry_create(lv_obj_t * parent)
         {"N4-02", "Coolant loop B", "93.6 C", "88%", "ALERT"},
         {"N4-03", "Gyro housing", "39.0 C", "41%", "NOMINAL"},
         {"N4-04", "Relay bus 2", "121.4 C", "97%", "CRITICAL"},
-        {"N4-05", "Aft thrusters", "55.7 C", "70%", "NOMINAL"},
     };
 
     lv_obj_t * panel = panel_create(parent, "SUBSYSTEM TELEMETRY");
-    lv_obj_set_width(panel, 1);
-    lv_obj_set_flex_grow(panel, 2);
-    lv_obj_set_style_min_width(panel, 420, 0);
+    lv_obj_set_width(panel, lv_pct(100));
 
     ctx->table = lv_table_create(panel);
     lv_obj_set_width(ctx->table, lv_pct(100));
     lv_obj_set_style_border_width(ctx->table, 0, 0);
+    lv_obj_set_style_pad_ver(ctx->table, 2, LV_PART_ITEMS);
     lv_table_set_column_count(ctx->table, 5);
-    lv_table_set_column_width(ctx->table, 0, 70);
-    lv_table_set_column_width(ctx->table, 1, 150);
-    lv_table_set_column_width(ctx->table, 2, 80);
-    lv_table_set_column_width(ctx->table, 3, 60);
-    lv_table_set_column_width(ctx->table, 4, 90);
+    lv_table_set_column_width(ctx->table, 0, 110);
+    lv_table_set_column_width(ctx->table, 1, 250);
+    lv_table_set_column_width(ctx->table, 2, 140);
+    lv_table_set_column_width(ctx->table, 3, 120);
+    lv_table_set_column_width(ctx->table, 4, 140);
 
     uint32_t r, c;
     for(r = 0; r < sizeof(rows) / sizeof(rows[0]); r++) {
@@ -421,26 +422,32 @@ static void sequence_create(lv_obj_t * parent)
         "Release docking clamps",
     };
 
-    lv_obj_t * panel = panel_create(parent, "LAUNCH SEQUENCE");
+    lv_obj_t * panel = panel_create(parent, NULL);
     lv_obj_set_width(panel, 1);
     lv_obj_set_flex_grow(panel, 1);
-    lv_obj_set_style_min_width(panel, 240, 0);
+    lv_obj_set_style_min_width(panel, 220, 0);
+    lv_obj_set_style_pad_row(panel, 0, 0);
+
+    lv_obj_t * title_row = lv_obj_create(panel);
+    lv_obj_remove_style_all(title_row);
+    lv_obj_set_size(title_row, lv_pct(100), LV_SIZE_CONTENT);
+    lv_obj_set_flex_flow(title_row, LV_FLEX_FLOW_ROW);
+    lv_obj_set_flex_align(title_row, LV_FLEX_ALIGN_SPACE_BETWEEN, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+
+    lv_obj_t * title = lv_label_create(title_row);
+    lv_label_set_text(title, "LAUNCH SEQUENCE");
+    lv_obj_set_style_text_opa(title, LV_OPA_70, 0);
+    ctx->armed_label = lv_label_create(title_row);
 
     uint32_t i;
     for(i = 0; i < CHECK_CNT; i++) {
         ctx->checks[i] = lv_checkbox_create(panel);
         lv_checkbox_set_text_static(ctx->checks[i], steps[i]);
+        lv_obj_set_style_pad_ver(ctx->checks[i], 2, 0);
         if(i < 2) lv_obj_add_state(ctx->checks[i], LV_STATE_CHECKED);
         lv_obj_add_event_cb(ctx->checks[i], check_event_cb, LV_EVENT_VALUE_CHANGED, NULL);
     }
 
-    lv_obj_t * stripes = lv_stripes_create(panel);
-    lv_obj_set_size(stripes, lv_pct(100), 6);
-    lv_stripes_set_stripe_width(stripes, 6);
-    lv_stripes_set_gap(stripes, 6);
-    lv_stripes_set_direction(stripes, LV_STRIPES_DIR_LEFT);
-
-    ctx->armed_label = caption_create(panel, "");
     check_event_cb(NULL);
 }
 
@@ -448,9 +455,7 @@ static void fast_timer_cb(lv_timer_t * t)
 {
     LV_UNUSED(t);
 
-    uint32_t mode = lv_buttonmatrix_get_selected_button(ctx->mode_btnm);
-    if(mode >= sizeof(mode_drain) / sizeof(mode_drain[0])) mode = 0;
-    int32_t drain = mode_drain[mode];
+    int32_t drain = mode_drain[ctx->mode];
     if(drain == 0) return;
 
     ctx->reserve_cs -= drain;
@@ -538,7 +543,11 @@ static void blink_anim_cb(void * var, int32_t v)
 static void mode_event_cb(lv_event_t * e)
 {
     LV_UNUSED(e);
+    /*The selected button is the one just pressed, and it's checked as only one can be*/
     uint32_t mode = lv_buttonmatrix_get_selected_button(ctx->mode_btnm);
+    if(mode >= sizeof(mode_drain) / sizeof(mode_drain[0])) return;
+    ctx->mode = mode;
+
     /*Boost and limit draw more than the cell can give: switch to the external feed*/
     bool high = mode >= 3;
     lv_obj_set_state(ctx->source_ext, LV_STATE_DISABLED, !high);
