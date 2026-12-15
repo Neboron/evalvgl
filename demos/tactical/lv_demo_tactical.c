@@ -253,7 +253,7 @@ static void reserve_create(lv_obj_t * parent)
     lv_obj_set_style_pad_column(body, 10, 0);
 
     ctx->countdown = lv_sevenseg_create(body);
-    lv_obj_set_height(ctx->countdown, 58);
+    lv_obj_set_height(ctx->countdown, 46);
     lv_sevenseg_set_digit_width(ctx->countdown, 36);
     lv_sevenseg_set_segment_width(ctx->countdown, 7);
     lv_obj_set_style_pad_column(ctx->countdown, 2, 0);
@@ -296,7 +296,7 @@ static void reserve_create(lv_obj_t * parent)
     lv_buttonmatrix_set_button_ctrl_all(ctx->mode_btnm, LV_BUTTONMATRIX_CTRL_CHECKABLE | LV_BUTTONMATRIX_CTRL_NO_REPEAT);
     lv_buttonmatrix_set_one_checked(ctx->mode_btnm, true);
     lv_buttonmatrix_set_button_ctrl(ctx->mode_btnm, MODE_DEFAULT, LV_BUTTONMATRIX_CTRL_CHECKED);
-    lv_obj_set_size(ctx->mode_btnm, lv_pct(100), 26);
+    lv_obj_set_size(ctx->mode_btnm, lv_pct(100), 24);
     lv_obj_add_event_cb(ctx->mode_btnm, mode_event_cb, LV_EVENT_VALUE_CHANGED, NULL);
 }
 
@@ -317,7 +317,7 @@ static void metrics_create(lv_obj_t * parent)
     lv_obj_set_height(col, LV_SIZE_CONTENT);
     lv_obj_set_flex_flow(col, LV_FLEX_FLOW_ROW_WRAP);
     lv_obj_set_flex_align(col, LV_FLEX_ALIGN_SPACE_BETWEEN, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
-    lv_obj_set_style_pad_row(col, 6, 0);
+    lv_obj_set_style_pad_row(col, 4, 0);
 
     uint32_t i;
     for(i = 0; i < METRIC_CNT; i++) {
@@ -331,7 +331,7 @@ static void metrics_create(lv_obj_t * parent)
         lv_obj_set_style_text_font(m->value_label, &lv_font_montserrat_16, 0);
 
         m->segbar = lv_segbar_create(panel);
-        lv_obj_set_size(m->segbar, lv_pct(100), 8);
+        lv_obj_set_size(m->segbar, lv_pct(100), 6);
         lv_segbar_set_segment_count(m->segbar, 16);
         lv_segbar_set_range(m->segbar, m->min, m->max);
 
@@ -397,7 +397,7 @@ static void telemetry_create(lv_obj_t * parent)
     ctx->table = lv_table_create(panel);
     lv_obj_set_width(ctx->table, lv_pct(100));
     lv_obj_set_style_border_width(ctx->table, 0, 0);
-    lv_obj_set_style_pad_ver(ctx->table, 2, LV_PART_ITEMS);
+    lv_obj_set_style_pad_ver(ctx->table, 1, LV_PART_ITEMS);
     lv_table_set_column_count(ctx->table, 5);
     lv_table_set_column_width(ctx->table, 0, 110);
     lv_table_set_column_width(ctx->table, 1, 250);
@@ -443,7 +443,7 @@ static void sequence_create(lv_obj_t * parent)
     for(i = 0; i < CHECK_CNT; i++) {
         ctx->checks[i] = lv_checkbox_create(panel);
         lv_checkbox_set_text_static(ctx->checks[i], steps[i]);
-        lv_obj_set_style_pad_ver(ctx->checks[i], 2, 0);
+        lv_obj_set_style_pad_ver(ctx->checks[i], 1, 0);
         if(i < 2) lv_obj_add_state(ctx->checks[i], LV_STATE_CHECKED);
         lv_obj_add_event_cb(ctx->checks[i], check_event_cb, LV_EVENT_VALUE_CHANGED, NULL);
     }
