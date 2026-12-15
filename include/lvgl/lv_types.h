@@ -218,6 +218,8 @@ typedef struct _lv_imagebutton_t lv_imagebutton_t;
 
 typedef struct _lv_keyboard_t lv_keyboard_t;
 
+typedef struct _lv_hexgrid_t lv_hexgrid_t;
+
 typedef struct _lv_led_t lv_led_t;
 
 typedef struct _lv_line_t lv_line_t;
@@ -238,7 +240,13 @@ typedef struct _lv_spangroup_t lv_spangroup_t;
 
 typedef struct _lv_textarea_t lv_textarea_t;
 
+typedef struct _lv_segbar_t lv_segbar_t;
+
+typedef struct _lv_sevenseg_t lv_sevenseg_t;
+
 typedef struct _lv_spinbox_t lv_spinbox_t;
+
+typedef struct _lv_stripes_t lv_stripes_t;
 
 typedef struct _lv_switch_t lv_switch_t;
 

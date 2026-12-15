@@ -312,6 +312,20 @@
       }
     }
   },
+  "lv_hexgrid": {
+    "_auto": {
+      "fields": {
+        "cells": "pointer",
+        "col_cnt": "int",
+        "row_cnt": "int"
+      }
+    },
+    "summary_tpl": "grid={col_cnt}x{row_cnt}",
+    "primary": [
+      "col_cnt",
+      "row_cnt"
+    ]
+  },
   "lv_image": {
     "_auto": {
       "fields": {
@@ -573,6 +587,38 @@
       ]
     }
   },
+  "lv_segbar": {
+    "_auto": {
+      "fields": {
+        "value": "int",
+        "min_value": "int",
+        "max_value": "int",
+        "seg_cnt": "int"
+      }
+    },
+    "summary_tpl": "value={value} range=[{min_value}, {max_value}] segments={seg_cnt}",
+    "primary": [
+      "value",
+      "min_value",
+      "max_value",
+      "seg_cnt"
+    ]
+  },
+  "lv_sevenseg": {
+    "_auto": {
+      "fields": {
+        "text": "string",
+        "seg_width": "int",
+        "digit_width": "int"
+      }
+    },
+    "summary_tpl": "text=\"{text}\"",
+    "primary": [
+      "text",
+      "seg_width",
+      "digit_width"
+    ]
+  },
   "lv_slider": {
     "_auto": {
       "fields": {
@@ -644,6 +690,23 @@
     "primary": [
       "duration",
       "angle"
+    ]
+  },
+  "lv_stripes": {
+    "_auto": {
+      "fields": {
+        "stripe_width": "int",
+        "gap": "int",
+        "offset": "int",
+        "dir": "int"
+      }
+    },
+    "summary_tpl": "width={stripe_width} gap={gap} offset={offset}",
+    "primary": [
+      "stripe_width",
+      "gap",
+      "offset",
+      "dir"
     ]
   },
   "lv_switch": {

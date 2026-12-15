@@ -1531,6 +1531,13 @@ config LV_USE_THEME_MONO
 	default y
 	help
 		Styling for 1-bit displays such as e-paper and dot-matrix panels.
+
+config LV_USE_THEME_TACTICAL
+	bool "Tactical theme"
+	default n
+	help
+		Dark, high-contrast styling for control room and alarm UIs:
+		square corners, thin outlines and bright signal colors on black.
 endmenu
 menu "Layouts"
 
@@ -2175,6 +2182,12 @@ config LV_USE_GSTREAMER
 		Requires the gstreamer-1.0, gstreamer-video-1.0 and gstreamer-app-1.0
 		development libraries.
 
+config LV_USE_HEXGRID
+	bool "Hex grid"
+	default y
+	help
+		A field of hexagon cells, each with its own state.
+
 config LV_USE_IMAGE
 	bool "Image"
 	default y
@@ -2281,6 +2294,18 @@ config LV_USE_SCALE
 	bool "Scale"
 	default y
 
+config LV_USE_SEGBAR
+	bool "Segmented bar"
+	default y
+	help
+		Shows a value as a row of lit segments, like an LED level meter.
+
+config LV_USE_SEVENSEG
+	bool "Seven-segment display"
+	default y
+	help
+		Shows digits and a few letters drawn from seven segments.
+
 config LV_USE_SLIDER
 	bool "Slider"
 	select LV_USE_BAR
@@ -2302,6 +2327,12 @@ config LV_USE_SPINBOX
 config LV_USE_SPINNER
 	bool "Spinner"
 	default y
+
+config LV_USE_STRIPES
+	bool "Stripes"
+	default y
+	help
+		Fills its area with diagonal stripes, e.g. for hazard markings.
 
 config LV_USE_SWITCH
 	bool "Switch"
@@ -3782,6 +3813,19 @@ config LV_USE_DEMO_VECTOR_GRAPHIC
 	default n
 	depends on LV_DRAW_HAS_VECTOR_SUPPORT
 	select LV_USE_VECTOR_GRAPHIC
+config LV_USE_DEMO_TACTICAL
+	bool "Tactical control room demo"
+	default n
+	select LV_USE_THEME_TACTICAL
+	select LV_USE_SEVENSEG
+	select LV_USE_STRIPES
+	select LV_USE_HEXGRID
+	select LV_USE_SEGBAR
+	select LV_FONT_MONTSERRAT_12
+	select LV_FONT_MONTSERRAT_16
+	select LV_FONT_MONTSERRAT_24
+	help
+		A control room dashboard built from the tactical theme and its widgets.
 config LV_USE_DEMO_WIDGETS
 	bool "Widgets demo"
 	default n

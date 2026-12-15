@@ -868,6 +868,11 @@
 /** Styling for 1-bit displays such as e-paper and dot-matrix panels. */
 #define LV_USE_THEME_MONO 1
 
+/** Dark, high-contrast styling for control room and alarm UIs:
+ *  square corners, thin outlines and bright signal colors on black.
+ */
+#define LV_USE_THEME_TACTICAL 0
+
 
 
 /*============================================================================
@@ -1391,6 +1396,9 @@
  */
 #define LV_USE_GSTREAMER 0
 
+/** A field of hexagon cells, each with its own state. */
+#define LV_USE_HEXGRID 1
+
 /** Image */
 #define LV_USE_IMAGE 1
 
@@ -1480,6 +1488,12 @@
 /** Scale */
 #define LV_USE_SCALE 1
 
+/** Shows a value as a row of lit segments, like an LED level meter. */
+#define LV_USE_SEGBAR 1
+
+/** Shows digits and a few letters drawn from seven segments. */
+#define LV_USE_SEVENSEG 1
+
 /** Slider
  *
  *  Enable: LV_USE_BAR
@@ -1500,6 +1514,9 @@
 
 /** Spinner */
 #define LV_USE_SPINNER 1
+
+/** Fills its area with diagonal stripes, e.g. for hazard markings. */
+#define LV_USE_STRIPES 1
 
 /** Switch */
 #define LV_USE_SWITCH 1
@@ -2533,6 +2550,12 @@
  *  Enable: LV_USE_VECTOR_GRAPHIC
  */
 #define LV_USE_DEMO_VECTOR_GRAPHIC 0
+
+/** A control room dashboard built from the tactical theme and its widgets.
+ *
+ *  Enable: LV_USE_THEME_TACTICAL, LV_USE_SEVENSEG, LV_USE_STRIPES, LV_USE_HEXGRID, LV_USE_SEGBAR, LV_FONT_MONTSERRAT_12, LV_FONT_MONTSERRAT_16, LV_FONT_MONTSERRAT_24
+ */
+#define LV_USE_DEMO_TACTICAL 0
 
 /** Widgets demo */
 #define LV_USE_DEMO_WIDGETS 0

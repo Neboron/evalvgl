@@ -27,6 +27,25 @@ lv_display_set_theme(display, th); /* Assign theme to display */
 If <ApiLink name="LV_USE_THEME_DEFAULT" /> is enabled in `lv_conf.h`, LVGL initializes and
 sets the default theme automatically when a display is created.
 
+## Tactical theme
+
+The tactical theme is a dark, high-contrast theme for control room and alarm UIs.
+Widgets get square corners, thin outlines, and the signal colors on an almost black
+background. It also styles the <ApiLink name="lv_sevenseg" />, <ApiLink name="lv_stripes" />,
+<ApiLink name="lv_hexgrid" />, and <ApiLink name="lv_segbar" /> Widgets.
+
+Enable `LV_USE_THEME_TACTICAL` in your configuration, then set it on the display:
+
+```c
+lv_theme_t * th = lv_theme_tactical_init(display,
+                                         lv_color_hex(0xFFB000),  /* Primary: text, outlines, indicators */
+                                         lv_color_hex(0xFF3355),  /* Alert: alarms, seven-segment digits */
+                                         &lv_font_montserrat_12);
+lv_display_set_theme(display, th);
+```
+
+The `tactical` demo (`LV_USE_DEMO_TACTICAL`) shows a full dashboard built with it.
+
 ## Extending themes
 
 <LvglExample name="lv_example_style_theme" path="styles/lv_example_style_theme" />

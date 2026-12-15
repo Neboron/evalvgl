@@ -1,0 +1,13 @@
+config LV_USE_DEMO_TACTICAL
+	bool "Tactical control room demo"
+	default n
+	select LV_USE_THEME_TACTICAL
+	select LV_USE_SEVENSEG
+	select LV_USE_STRIPES
+	select LV_USE_HEXGRID
+	select LV_USE_SEGBAR
+	select LV_FONT_MONTSERRAT_12
+	select LV_FONT_MONTSERRAT_16
+	select LV_FONT_MONTSERRAT_24
+	help
+		A control room dashboard built from the tactical theme and its widgets.

@@ -1,0 +1,29 @@
+---
+title: "Stripes (lv_stripes)"
+description: "Fills its area with 45 degree stripes, e.g. for hazard and warning markings."
+---
+
+## Overview
+
+The Stripes Widget fills its content area with diagonal stripes, for example to draw hazard
+markings or a "busy" band. Each stripe is one line, so it is cheap to draw.
+Enable `LV_USE_STRIPES` in your configuration to use it.
+
+## Stripes
+
+- <ApiLink name="lv_stripes_set_stripe_width" /> sets the width of a stripe, measured horizontally.
+- <ApiLink name="lv_stripes_set_gap" /> sets the gap between the stripes.
+- <ApiLink name="lv_stripes_set_direction" /> sets the slant: `LV_STRIPES_DIR_RIGHT` (`/`) or `LV_STRIPES_DIR_LEFT` (`\`).
+
+## Moving stripes
+
+<ApiLink name="lv_stripes_set_offset" /> shifts the stripes horizontally. Animate it from 0 to the stripe width
+plus the gap for a seamless loop.
+
+<LvglExample name="lv_example_stripes_hazard" path="widgets/stripes/lv_example_stripes_hazard" />
+
+## Styling
+
+- `LV_PART_MAIN` uses the typical background style properties. Its background is behind the stripes,
+  and the stripes are drawn in its content area.
+- `LV_PART_INDICATOR` uses `bg_color` and `bg_opa` for the stripes.

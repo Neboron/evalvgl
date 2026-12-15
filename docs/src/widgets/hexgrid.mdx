@@ -1,0 +1,40 @@
+---
+title: "Hex Grid (lv_hexgrid)"
+description: "A field of hexagon cells, each with its own state."
+---
+
+## Overview
+
+A Hex Grid shows a field of hexagon cells, for example a sensor map or a status overview.
+Each cell has a state, and each state has its own style. The cells are as large as possible
+while they fit the content area, and the grid is centered. Odd rows are shifted right by
+half a cell. Enable `LV_USE_HEXGRID` in your configuration to use it.
+
+## Cells
+
+Set the number of columns and rows with <ApiLink name="lv_hexgrid_set_grid_size" display="lv_hexgrid_set_grid_size(grid, cols, rows)" />.
+This sets every cell to `LV_HEXGRID_CELL_OFF`.
+
+Set the state of a cell with <ApiLink name="lv_hexgrid_set_cell_state" display="lv_hexgrid_set_cell_state(grid, col, row, state)" />,
+or of every cell with <ApiLink name="lv_hexgrid_set_all_cells_state" />. The states are:
+
+- `LV_HEXGRID_CELL_OFF`
+- `LV_HEXGRID_CELL_ON`
+- `LV_HEXGRID_CELL_WARNING`
+- `LV_HEXGRID_CELL_ALERT`
+- `LV_HEXGRID_CELL_HIDDEN`: the cell is not drawn. Use it to make fields of any shape.
+
+Changing one cell redraws only that cell.
+
+<LvglExample name="lv_example_hexgrid_states" path="widgets/hexgrid/lv_example_hexgrid_states" />
+
+## Styling
+
+- `LV_PART_MAIN` uses the typical background style properties. `pad_column` and `pad_row` set the gap between the cells.
+- `LV_PART_ITEMS` uses `bg_color` and `bg_opa` for the cells. Each cell state uses a Widget state:
+  - `LV_HEXGRID_CELL_OFF`: `LV_STATE_DEFAULT`
+  - `LV_HEXGRID_CELL_ON`: `LV_STATE_CHECKED`
+  - `LV_HEXGRID_CELL_WARNING`: `LV_STATE_USER_1`
+  - `LV_HEXGRID_CELL_ALERT`: `LV_STATE_USER_2`
+
+In the draw descriptor events `id1` is the column and `id2` is the row of the cell.

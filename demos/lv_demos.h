@@ -37,6 +37,10 @@ typedef struct _lv_demo_args lv_demo_args_t;
 #include "widgets/lv_demo_widgets.h"
 #endif
 
+#if LV_USE_DEMO_TACTICAL
+#include "tactical/lv_demo_tactical.h"
+#endif
+
 #if LV_USE_DEMO_VECTOR_GRAPHIC && LV_USE_VECTOR_GRAPHIC
 #include "vector_graphic/lv_demo_vector_graphic.h"
 #endif

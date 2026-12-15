@@ -22,6 +22,7 @@ from .lv_dropdown import LVDropdown
 from .lv_dropdown_list import LVDropdownList
 from .lv_ffmpeg_player import LVFfmpegPlayer
 from .lv_gstreamer import LVGstreamer
+from .lv_hexgrid import LVHexgrid
 from .lv_imagebutton import LVImagebutton
 from .lv_ime_pinyin import LVImePinyin
 from .lv_keyboard import LVKeyboard
@@ -32,11 +33,14 @@ from .lv_msgbox import LVMsgbox
 from .lv_qrcode import LVQrcode
 from .lv_roller import LVRoller
 from .lv_scale import LVScale
+from .lv_segbar import LVSegbar
+from .lv_sevenseg import LVSevenseg
 from .lv_slider import LVSlider
 from .lv_spangroup import LVSpangroup
 from .lv_textarea import LVTextarea
 from .lv_spinbox import LVSpinbox
 from .lv_spinner import LVSpinner
+from .lv_stripes import LVStripes
 from .lv_switch import LVSwitch
 from .lv_table import LVTable
 from .lv_tabview import LVTabview
@@ -61,6 +65,7 @@ WIDGET_REGISTRY: dict[str, type] = {
     "lv_dropdown_list": LVDropdownList,
     "lv_ffmpeg_player": LVFfmpegPlayer,
     "lv_gstreamer": LVGstreamer,
+    "lv_hexgrid": LVHexgrid,
     "lv_imagebutton": LVImagebutton,
     "lv_ime_pinyin": LVImePinyin,
     "lv_keyboard": LVKeyboard,
@@ -71,11 +76,14 @@ WIDGET_REGISTRY: dict[str, type] = {
     "lv_qrcode": LVQrcode,
     "lv_roller": LVRoller,
     "lv_scale": LVScale,
+    "lv_segbar": LVSegbar,
+    "lv_sevenseg": LVSevenseg,
     "lv_slider": LVSlider,
     "lv_spangroup": LVSpangroup,
     "lv_textarea": LVTextarea,
     "lv_spinbox": LVSpinbox,
     "lv_spinner": LVSpinner,
+    "lv_stripes": LVStripes,
     "lv_switch": LVSwitch,
     "lv_table": LVTable,
     "lv_tabview": LVTabview,
@@ -118,6 +126,7 @@ __all__ = [
     "LVDropdownList",
     "LVFfmpegPlayer",
     "LVGstreamer",
+    "LVHexgrid",
     "LVImagebutton",
     "LVImePinyin",
     "LVKeyboard",
@@ -128,11 +137,14 @@ __all__ = [
     "LVQrcode",
     "LVRoller",
     "LVScale",
+    "LVSegbar",
+    "LVSevenseg",
     "LVSlider",
     "LVSpangroup",
     "LVTextarea",
     "LVSpinbox",
     "LVSpinner",
+    "LVStripes",
     "LVSwitch",
     "LVTable",
     "LVTabview",

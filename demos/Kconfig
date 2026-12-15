@@ -12,6 +12,7 @@ rsource "music/Kconfig"
 rsource "render/Kconfig"
 rsource "stress/Kconfig"
 rsource "vector_graphic/Kconfig"
+rsource "tactical/Kconfig"
 rsource "widgets/Kconfig"
 
 	config LV_USE_DEMO_FLEX_LAYOUT

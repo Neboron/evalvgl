@@ -1,0 +1,35 @@
+---
+title: "Seven-Segment Display (lv_sevenseg)"
+description: "Shows digits and a few letters drawn from seven segments, like an LED or LCD display."
+---
+
+## Overview
+
+A Seven-Segment Display shows text the way an LED or LCD display does. Each digit is drawn
+from seven segments with plain rectangles and triangles, so it needs no font and scales to
+any size. Enable `LV_USE_SEVENSEG` in your configuration to use it.
+
+## Text
+
+Set the text with <ApiLink name="lv_sevenseg_set_text" display="lv_sevenseg_set_text(seg, &quot;12:34.5&quot;)" />.
+The text is copied. It supports `0-9`, `A-F` (and `a-f`), `H`, `L`, `P`, `U`, `n`, `o`, `r`, `t`, `-`, `_`
+and space. `:` and `.` take a narrow cell. Any other character is shown as a blank digit.
+
+<LvglExample name="lv_example_sevenseg_timer" path="widgets/sevenseg/lv_example_sevenseg_timer" />
+
+## Size
+
+- The height of a digit is the content height of the Widget. Set it with <ApiLink name="lv_obj_set_height" />.
+- Set the width of a digit with <ApiLink name="lv_sevenseg_set_digit_width" />.
+- Set the thickness of the segments with <ApiLink name="lv_sevenseg_set_segment_width" />.
+
+The width of the Widget is `LV_SIZE_CONTENT` by default, so it follows the text.
+
+## Styling
+
+- `LV_PART_MAIN` uses the typical background style properties. `pad_column` sets the gap between the characters.
+- `LV_PART_INDICATOR` uses `bg_color` and `bg_opa` for the lit segments, the colons, and the dots.
+- `LV_PART_ITEMS` uses `bg_color` and `bg_opa` for the unlit segments. Give them a low opacity to show
+  the "ghost" segments of a real display, or leave them transparent to hide them.
+
+The tactical theme styles this Widget out of the box.

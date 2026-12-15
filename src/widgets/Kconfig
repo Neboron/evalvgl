@@ -129,6 +129,12 @@ config LV_USE_GSTREAMER
 		Requires the gstreamer-1.0, gstreamer-video-1.0 and gstreamer-app-1.0
 		development libraries.
 
+config LV_USE_HEXGRID
+	bool "Hex grid"
+	default y
+	help
+		A field of hexagon cells, each with its own state.
+
 config LV_USE_IMAGE
 	bool "Image"
 	default y
@@ -180,6 +186,18 @@ config LV_USE_SCALE
 	bool "Scale"
 	default y
 
+config LV_USE_SEGBAR
+	bool "Segmented bar"
+	default y
+	help
+		Shows a value as a row of lit segments, like an LED level meter.
+
+config LV_USE_SEVENSEG
+	bool "Seven-segment display"
+	default y
+	help
+		Shows digits and a few letters drawn from seven segments.
+
 config LV_USE_SLIDER
 	bool "Slider"
 	select LV_USE_BAR
@@ -201,6 +219,12 @@ config LV_USE_SPINBOX
 config LV_USE_SPINNER
 	bool "Spinner"
 	default y
+
+config LV_USE_STRIPES
+	bool "Stripes"
+	default y
+	help
+		Fills its area with diagonal stripes, e.g. for hazard markings.
 
 config LV_USE_SWITCH
 	bool "Switch"

@@ -1700,6 +1700,14 @@
     #endif
 #endif
 
+#ifndef LV_USE_THEME_TACTICAL
+    #ifdef CONFIG_LV_USE_THEME_TACTICAL
+        #define LV_USE_THEME_TACTICAL CONFIG_LV_USE_THEME_TACTICAL
+    #else
+        #define LV_USE_THEME_TACTICAL 0
+    #endif
+#endif
+
 
 
 /*============================================================================
@@ -2740,6 +2748,18 @@
     #endif
 #endif
 
+#ifndef LV_USE_HEXGRID
+    #ifdef LV_KCONFIG_PRESENT
+        #ifdef CONFIG_LV_USE_HEXGRID
+            #define LV_USE_HEXGRID CONFIG_LV_USE_HEXGRID
+        #else
+            #define LV_USE_HEXGRID 0
+        #endif
+    #else
+        #define LV_USE_HEXGRID 1
+    #endif
+#endif
+
 #ifndef LV_USE_IMAGE
     #ifdef LV_KCONFIG_PRESENT
         #ifdef CONFIG_LV_USE_IMAGE
@@ -2944,6 +2964,30 @@
     #endif
 #endif
 
+#ifndef LV_USE_SEGBAR
+    #ifdef LV_KCONFIG_PRESENT
+        #ifdef CONFIG_LV_USE_SEGBAR
+            #define LV_USE_SEGBAR CONFIG_LV_USE_SEGBAR
+        #else
+            #define LV_USE_SEGBAR 0
+        #endif
+    #else
+        #define LV_USE_SEGBAR 1
+    #endif
+#endif
+
+#ifndef LV_USE_SEVENSEG
+    #ifdef LV_KCONFIG_PRESENT
+        #ifdef CONFIG_LV_USE_SEVENSEG
+            #define LV_USE_SEVENSEG CONFIG_LV_USE_SEVENSEG
+        #else
+            #define LV_USE_SEVENSEG 0
+        #endif
+    #else
+        #define LV_USE_SEVENSEG 1
+    #endif
+#endif
+
 #ifndef LV_USE_SLIDER
     #ifdef LV_KCONFIG_PRESENT
         #ifdef CONFIG_LV_USE_SLIDER
@@ -2997,6 +3041,18 @@
         #endif
     #else
         #define LV_USE_SPINNER 1
+    #endif
+#endif
+
+#ifndef LV_USE_STRIPES
+    #ifdef LV_KCONFIG_PRESENT
+        #ifdef CONFIG_LV_USE_STRIPES
+            #define LV_USE_STRIPES CONFIG_LV_USE_STRIPES
+        #else
+            #define LV_USE_STRIPES 0
+        #endif
+    #else
+        #define LV_USE_STRIPES 1
     #endif
 #endif
 
@@ -4618,6 +4674,14 @@
     #endif
 #endif
 
+#ifndef LV_USE_DEMO_TACTICAL
+    #ifdef CONFIG_LV_USE_DEMO_TACTICAL
+        #define LV_USE_DEMO_TACTICAL CONFIG_LV_USE_DEMO_TACTICAL
+    #else
+        #define LV_USE_DEMO_TACTICAL 0
+    #endif
+#endif
+
 #ifndef LV_USE_DEMO_WIDGETS
     #ifdef CONFIG_LV_USE_DEMO_WIDGETS
         #define LV_USE_DEMO_WIDGETS CONFIG_LV_USE_DEMO_WIDGETS
@@ -5133,6 +5197,10 @@ LV_EXPORT_CONST_INT(LV_DRAW_BUF_ALIGN);
     #error "LV_THEME_DEFAULT_DARK requires LV_USE_THEME_DEFAULT (Kconfig depends on)"
 #endif
 
+#if (LV_USE_DEMO_TACTICAL && LV_BUILD_DEMOS) && !LV_USE_THEME_TACTICAL
+    #error "LV_USE_THEME_TACTICAL must be enabled: Kconfig selects it from LV_USE_DEMO_TACTICAL && LV_BUILD_DEMOS"
+#endif
+
 #if (LV_USE_DEMO_RENDER && LV_BUILD_DEMOS) && !LV_USE_GRID
     #error "LV_USE_GRID must be enabled: Kconfig selects it from LV_USE_DEMO_RENDER && LV_BUILD_DEMOS"
 #endif
@@ -5201,6 +5269,10 @@ LV_EXPORT_CONST_INT(LV_DRAW_BUF_ALIGN);
     #error "LV_USE_GLTF requires LV_DRAW_HAS_3D_SUPPORT (Kconfig depends on)"
 #endif
 
+#if (LV_USE_DEMO_TACTICAL && LV_BUILD_DEMOS) && !LV_USE_HEXGRID
+    #error "LV_USE_HEXGRID must be enabled: Kconfig selects it from LV_USE_DEMO_TACTICAL && LV_BUILD_DEMOS"
+#endif
+
 #if (LV_USE_CANVAS || LV_USE_GSTREAMER) && !LV_USE_IMAGE
     #error "LV_USE_IMAGE must be enabled: Kconfig selects it from LV_USE_CANVAS || LV_USE_GSTREAMER"
 #endif
@@ -5215,6 +5287,18 @@ LV_EXPORT_CONST_INT(LV_DRAW_BUF_ALIGN);
 
 #if LV_USE_LOTTIE && !(LV_DRAW_HAS_VECTOR_SUPPORT && LV_USE_THORVG)
     #error "LV_USE_LOTTIE requires LV_DRAW_HAS_VECTOR_SUPPORT && LV_USE_THORVG (Kconfig depends on)"
+#endif
+
+#if (LV_USE_DEMO_TACTICAL && LV_BUILD_DEMOS) && !LV_USE_SEGBAR
+    #error "LV_USE_SEGBAR must be enabled: Kconfig selects it from LV_USE_DEMO_TACTICAL && LV_BUILD_DEMOS"
+#endif
+
+#if (LV_USE_DEMO_TACTICAL && LV_BUILD_DEMOS) && !LV_USE_SEVENSEG
+    #error "LV_USE_SEVENSEG must be enabled: Kconfig selects it from LV_USE_DEMO_TACTICAL && LV_BUILD_DEMOS"
+#endif
+
+#if (LV_USE_DEMO_TACTICAL && LV_BUILD_DEMOS) && !LV_USE_STRIPES
+    #error "LV_USE_STRIPES must be enabled: Kconfig selects it from LV_USE_DEMO_TACTICAL && LV_BUILD_DEMOS"
 #endif
 
 #if LV_LINUX_FBDEV_BSD && !(LV_USE_LINUX_FBDEV)
@@ -5415,6 +5499,10 @@ LV_EXPORT_CONST_INT(LV_DRAW_BUF_ALIGN);
 
 #if LV_USE_DEMO_VECTOR_GRAPHIC && !(LV_DRAW_HAS_VECTOR_SUPPORT && LV_BUILD_DEMOS)
     #error "LV_USE_DEMO_VECTOR_GRAPHIC requires LV_DRAW_HAS_VECTOR_SUPPORT && LV_BUILD_DEMOS (Kconfig depends on)"
+#endif
+
+#if LV_USE_DEMO_TACTICAL && !(LV_BUILD_DEMOS)
+    #error "LV_USE_DEMO_TACTICAL requires LV_BUILD_DEMOS (Kconfig depends on)"
 #endif
 
 #if (LV_USE_DEMO_BENCHMARK && LV_BUILD_DEMOS) && !LV_USE_DEMO_WIDGETS

@@ -1,0 +1,30 @@
+---
+title: "Segmented Bar (lv_segbar)"
+description: "Shows a value as a row of lit segments, like an LED level meter."
+---
+
+## Overview
+
+A Segmented Bar shows a value as a number of lit segments, like an LED level meter.
+It is horizontal if it is wider than tall. Otherwise it is vertical and fills from the bottom.
+Enable `LV_USE_SEGBAR` in your configuration to use it.
+
+## Value and range
+
+- <ApiLink name="lv_segbar_set_range" display="lv_segbar_set_range(bar, min, max)" /> sets the range. The default is 0..100.
+- <ApiLink name="lv_segbar_set_value" /> sets the value. It is clamped to the range.
+- <ApiLink name="lv_segbar_set_segment_count" /> sets the number of segments. The default is 10.
+
+<ApiLink name="lv_segbar_get_lit_count" /> returns how many segments are lit for the current value.
+The Widget is redrawn only when this number changes.
+
+## Styling
+
+- `LV_PART_MAIN` uses the typical background style properties. `pad_column` (horizontal) or `pad_row` (vertical) sets the gap between the segments.
+- `LV_PART_INDICATOR` styles the lit segments.
+- `LV_PART_ITEMS` styles the unlit segments.
+
+To give some segments their own color, listen to `LV_EVENT_DRAW_DSC_BEGIN`. `id1` of the draw
+descriptor is the index of the segment, counted from the start of the bar.
+
+<LvglExample name="lv_example_segbar_threshold" path="widgets/segbar/lv_example_segbar_threshold" />

@@ -151,6 +151,10 @@ typedef struct _lv_global_t {
     void * theme_mono;
 #endif
 
+#if LV_USE_THEME_TACTICAL
+    void * theme_tactical;
+#endif
+
 #if LV_USE_STDLIB_MALLOC == LV_STDLIB_BUILTIN
     lv_tlsf_state_t tlsf_state;
 #endif

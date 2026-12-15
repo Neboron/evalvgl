@@ -32,4 +32,11 @@ config LV_USE_THEME_MONO
 	default y
 	help
 		Styling for 1-bit displays such as e-paper and dot-matrix panels.
+
+config LV_USE_THEME_TACTICAL
+	bool "Tactical theme"
+	default n
+	help
+		Dark, high-contrast styling for control room and alarm UIs:
+		square corners, thin outlines and bright signal colors on black.
 endmenu
